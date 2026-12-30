@@ -3,13 +3,14 @@
   "productName": "Hydrogen Video Maker",
   "version": "1.0.0",
   "description": "Type one prompt, get a narrated animated video.",
-  "author": "hydrogen-studio",
+  "author": "Mathisha Yumeth",
   "main": "src/index.js",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
     "test": "node --test",
     "smoke": "electron . --smoke",
+    "predist": "node scripts/icon.js",
     "dist": "electron-builder --win nsis --publish never"
   },
   "dependencies": {
@@ -21,6 +22,7 @@
   },
   "build": {
     "appId": "studio.hydrogen.videomaker",
+    "copyright": "Copyright © 2026 Mathisha Yumeth",
     "files": ["src/**", "LICENSE", "CHANGELOG.md"],
     "nsis": { "artifactName": "Hydrogen-Video-Maker-Setup.${ext}" },
     "publish": { "provider": "github", "owner": "hydrogen-studio", "repo": "hydrogen-video-maker", "releaseType": "release" }

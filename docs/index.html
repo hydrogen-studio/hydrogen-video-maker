@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydrogen Video Maker: free video maker for Windows</title>
+<style>
+body{margin:0;font:17px/1.6 'Segoe UI',system-ui,sans-serif;color:#eef1fb;background:radial-gradient(circle at 15% 0,#5b4bd680,transparent 45%),radial-gradient(circle at 90% 30%,#1596b566,transparent 40%),#0c1020}
+main{max-width:760px;margin:auto;padding:32px 20px}
+section{background:#ffffff14;border:1px solid #ffffff30;border-radius:22px;padding:8px 22px;margin:20px 0}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.15}
+.get{display:inline-block;padding:14px 30px;border-radius:999px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#7a68ff,#1596b5)}
+a{color:#8fdcf0}
+pre{white-space:pre-wrap;background:#0006;padding:14px;border-radius:12px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Type one idea. Get a narrated video.</h1>
+<p>Hydrogen Video Maker is a free app for Windows 10 and 11, by Mathisha Yumeth.</p>
+<a class="get" href="https://github.com/hydrogen-studio/hydrogen-video-maker/releases/latest/download/Hydrogen-Video-Maker-Setup.exe">Download the latest version</a>
+<section><h2>What it does</h2><ul><li>Writes a script with Ollama, Gemini or OpenAI, or uses your own</li><li>Narrates with Windows voices and adds captions</li><li>Makes wide, tall or square videos</li><li>Updates itself</li></ul></section>
+<section><h2>Install</h2><ol><li>Download and open the installer.</li><li>The installer is not signed, so Windows may warn you. Choose More info, then Run anyway.</li><li>Type an idea and click Make video. For free offline writing, install <a href="https://ollama.com">Ollama</a>.</li></ol></section>
+<section><h2>Examples to try</h2><p>Ideas: “Explain how rainbows form”, “Five ways to save money”, “The story of coffee”.</p><p>Or tick the script box and paste this:</p><pre>{"scenes":[
+{"layout":"title","heading":"How rainbows form","narration":"A rainbow is sunlight split into colors."},
+{"layout":"bullets","heading":"You need","items":["Sun behind you","Rain ahead"],"narration":"Stand with the sun behind you and rain in front."},
+{"layout":"number","heading":"42°","narration":"Red light comes back at about forty two degrees."}
+]}</pre></section>
+<section><h2>Questions</h2><h3>Is it free?</h3><p>Yes. Online AI services may charge for your own key.</p><h3>Does it work offline?</h3><p>Yes, with Ollama or a pasted script, once installed.</p></section>
+<p><a href="https://github.com/hydrogen-studio/hydrogen-video-maker">Source code and releases</a></p>
+</main>
+</body>
+</html>

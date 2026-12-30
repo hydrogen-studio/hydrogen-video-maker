@@ -9,11 +9,24 @@
 <body>
 <main>
   <h1>What should your video be about?</h1>
-  <textarea id="prompt" rows="4" aria-label="Video idea" placeholder="Explain how rainbows form"></textarea>
-  <p><label>Shape <select id="shape"><option value="1280x720">16:9</option><option value="720x1280">9:16</option><option value="1080x1080">1:1</option></select></label>
-  <label><input type="checkbox" id="paste"> The box holds a script (JSON)</label></p>
-  <button id="make">Make video</button>
-  <p id="status" role="status"></p>
+  <section>
+    <textarea id="prompt" rows="4" aria-label="Video idea" placeholder="Explain how rainbows form"></textarea>
+    <p><button class="chip">Explain how rainbows form</button> <button class="chip">Five ways to save money</button> <button class="chip">The story of coffee</button></p>
+    <p><label>Shape <select id="shape"><option value="1280x720">16:9</option><option value="720x1280">9:16</option><option value="1080x1080">1:1</option></select></label>
+    <label><input type="checkbox" id="paste"> The box holds a script (JSON)</label></p>
+    <button id="make">Make video</button>
+    <p id="status" role="status"></p>
+  </section>
+  <details>
+    <summary>AI settings and model manager</summary>
+    <p><label>Provider <select id="provider"><option value="ollama">Ollama (offline, free)</option><option value="gemini">Gemini</option><option value="openai">OpenAI or compatible</option></select></label></p>
+    <p><label>Model <input id="model" list="models"></label><datalist id="models"></datalist> <button id="refresh">List models</button></p>
+    <p id="key-row"><label>API key <input id="key" type="password" autocomplete="off"></label></p>
+    <p id="base-row"><label>Server address <input id="base"></label></p>
+    <p id="ollama-row"><button id="pull">Download model</button> <button id="delete">Delete model</button></p>
+    <p><button id="save">Save settings</button></p>
+    <p id="ai-status" role="status"></p>
+  </details>
   <canvas id="stage" width="1280" height="720"></canvas>
   <footer>
     <p><span id="version"></span> <button id="check">Check for updates</button></p>
@@ -23,5 +36,6 @@
 </main>
 <script type="module" src="app.js"></script>
 <script type="module" src="update-ui.js"></script>
+<script type="module" src="models-ui.js"></script>
 </body>
 </html>

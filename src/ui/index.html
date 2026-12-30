@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>Hydrogen Video Maker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>What should your video be about?</h1>
+  <textarea id="prompt" rows="4" aria-label="Video idea" placeholder="Explain how rainbows form"></textarea>
+  <p><label>Shape <select id="shape"><option value="1280x720">16:9</option><option value="720x1280">9:16</option><option value="1080x1080">1:1</option></select></label>
+  <label><input type="checkbox" id="paste"> The box holds a script (JSON)</label></p>
+  <button id="make">Make video</button>
+  <p id="status" role="status"></p>
+  <canvas id="stage" width="1280" height="720"></canvas>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

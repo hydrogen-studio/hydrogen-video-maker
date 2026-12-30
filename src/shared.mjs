@@ -1,0 +1,41 @@
+export const LAYOUTS = ['title', 'bullets', 'number', 'quote'];
+
+export function parseScript(text) {
+  const start = text.indexOf('{'), end = text.lastIndexOf('}');
+  let data;
+  try { data = JSON.parse(text.slice(start, end + 1)); } catch { throw new Error('The script is not valid JSON.'); }
+  if (!Array.isArray(data?.scenes) || !data.scenes.length || data.scenes.length > 30) throw new Error('The script needs 1 to 30 scenes.');
+  return data.scenes.map((s, i) => {
+    const str = (v) => (typeof v === 'string' ? v.trim() : '');
+    const scene = {
+      layout: LAYOUTS.includes(s?.layout) ? s.layout : 'title',
+      heading: str(s?.heading),
+      items: Array.isArray(s?.items) ? s.items.map(str).filter(Boolean).slice(0, 5) : [],
+      narration: str(s?.narration)
+    };
+    if (!scene.heading || !scene.narration) throw new Error(`Scene ${i + 1} needs a heading and narration.`);
+    return scene;
+  });
+}
+
+// Shrinks the font until every line fits inside the box.
+export function fitText(measure, text, maxW, maxH, size) {
+  for (; ; size -= 2) {
+    const lines = [];
+    let line = '';
+    for (const piece of text.split(/(\s+)/).flatMap((w) => (measure(w, size) > maxW ? [...w] : [w]))) {
+      if (line && measure(line + piece, size) > maxW) { lines.push(line.trim()); line = piece.trimStart(); }
+      else line += piece;
+    }
+    if (line.trim()) lines.push(line.trim());
+    if (lines.length * size * 1.25 <= maxH || size <= 8) return { size, lines };
+  }
+}
+
+export function captions(narration, seconds) {
+  const words = narration.split(/\s+/), chunks = [];
+  for (let i = 0; i < words.length; i += 7) chunks.push(words.slice(i, i + 7).join(' '));
+  const total = chunks.join('').length;
+  let at = 0;
+  return chunks.map((text) => ({ text, start: at, end: (at += (seconds * text.length) / total) }));
+}

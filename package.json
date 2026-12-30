@@ -1,0 +1,10 @@
+{
+  "name": "hydrogen-video-maker",
+  "productName": "Hydrogen Video Maker",
+  "version": "0.0.0",
+  "description": "Type one prompt, get a narrated animated video.",
+  "main": "src/main.js",
+  "license": "MIT",
+  "scripts": { "start": "electron .", "test": "node --test", "smoke": "electron . --smoke" },
+  "devDependencies": { "electron": "45.8.3" }
+}

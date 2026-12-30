@@ -15,7 +15,13 @@
   <button id="make">Make video</button>
   <p id="status" role="status"></p>
   <canvas id="stage" width="1280" height="720"></canvas>
+  <footer>
+    <p><span id="version"></span> <button id="check">Check for updates</button></p>
+    <p id="update-status" role="status"></p>
+    <details><summary>What's new</summary><pre id="notes"></pre></details>
+  </footer>
 </main>
 <script type="module" src="app.js"></script>
+<script type="module" src="update-ui.js"></script>
 </body>
 </html>

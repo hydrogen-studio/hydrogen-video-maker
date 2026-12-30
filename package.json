@@ -1,7 +1,7 @@
 {
   "name": "hydrogen-video-maker",
   "productName": "Hydrogen Video Maker",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Type one prompt, get a narrated animated video.",
   "author": "hydrogen-studio",
   "main": "src/index.js",

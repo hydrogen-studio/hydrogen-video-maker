@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const { spawn, execFile } = require('node:child_process');
 const { promisify } = require('node:util');
 const fs = require('node:fs/promises');
@@ -50,7 +50,8 @@ async function speak(text, voice = '', rate = 0) {
 app.whenReady().then(async () => {
   const smoke = process.argv.includes('--smoke');
   const win = new BrowserWindow({
-    width: 1000, height: 800, show: !smoke, autoHideMenuBar: true,
+    width: 1360, height: 820, minWidth: 1100, minHeight: 700, show: !smoke, autoHideMenuBar: true,
+    backgroundColor: '#08356f', titleBarStyle: 'hidden', titleBarOverlay: { color: '#0b4a94', symbolColor: '#ffffff', height: 36 },
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling: false }
   });
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -60,6 +61,11 @@ app.whenReady().then(async () => {
   });
   handle('speak', speak);
   handle('voices', voices);
+  handle('free-space', async () => {
+    const disk = await fs.statfs(app.getPath('videos'));
+    return disk.bavail * disk.bsize;
+  });
+  handle('open-studio', () => shell.openExternal('https://github.com/hydrogen-studio'));
   handle('save', async (ext, video, thumb, subtitles) => {
     if (!['mp4', 'webm'].includes(ext)) throw new Error('Unknown video type.');
     const { filePath } = await dialog.showSaveDialog(win, { defaultPath: `video.${ext}`, filters: [{ name: 'Video', extensions: [ext] }] });

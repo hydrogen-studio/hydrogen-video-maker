@@ -6,8 +6,8 @@ const path = require('node:path');
 let win, manual = false, asked = false;
 
 const tell = (text) => win && !win.isDestroyed() && win.webContents.send('update-status', text);
-// The Make button is disabled while a video is being made or saved.
-const busy = () => win.webContents.executeJavaScript("document.getElementById('make').disabled");
+// The screen sets this while a script or video is being made or saved.
+const busy = () => win.webContents.executeJavaScript("document.body.dataset.busy === 'yes'");
 const fail = () => { if (manual) tell('Could not check for updates. Check your internet connection and try again.'); manual = false; };
 
 function check(byUser) {

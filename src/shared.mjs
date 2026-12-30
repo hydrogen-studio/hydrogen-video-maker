@@ -13,6 +13,7 @@ export function parseScript(text) {
       items: Array.isArray(s?.items) ? s.items.map(str).filter(Boolean).slice(0, 5) : [],
       narration: str(s?.narration)
     };
+    if (Number.isInteger(s?.image) && s.image >= 0) scene.image = s.image;
     if (!scene.heading || !scene.narration) throw new Error(`Scene ${i + 1} needs a heading and narration.`);
     return scene;
   });
@@ -48,4 +49,14 @@ export function toSrt(cues) {
     return `${two(ms / 3600000)}:${two((ms / 60000) % 60)}:${two((ms / 1000) % 60)},${String(ms % 1000).padStart(3, '0')}`;
   };
   return cues.map((c, i) => `${i + 1}\n${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}\n`).join('\n');
+}
+
+// Turns the person's own text into scenes: one for each line.
+export function textScenes(text) {
+  const lines = text.split('\n').map((line) => line.trim()).filter(Boolean).slice(0, 30);
+  return lines.map((narration) => {
+    const words = narration.split(/\s+/);
+    const heading = words.slice(0, 6).join(' ') + (words.length > 6 ? '…' : '');
+    return { layout: 'title', heading, items: [], narration };
+  });
 }

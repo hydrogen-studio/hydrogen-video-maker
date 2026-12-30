@@ -7,44 +7,123 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <h1>What should your video be about?</h1>
-  <section>
-    <textarea id="prompt" rows="4" aria-label="Video idea" placeholder="Explain how rainbows form"></textarea>
-    <p><button class="chip">Explain how rainbows form</button> <button class="chip">Five ways to save money</button> <button class="chip">The story of coffee</button></p>
-    <p><label>Shape <select id="shape"><option value="1280x720">16:9</option><option value="720x1280">9:16</option><option value="1080x1080">1:1</option></select></label>
-    <label>Length <select id="length"><option value="3">Short</option><option value="5" selected>Medium</option><option value="9">Long</option></select></label>
-    <label>Colors <select id="theme"><option value="midnight">Midnight</option><option value="paper">Paper</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option><option value="forest">Forest</option></select></label></p>
-    <p><label>Voice <select id="voice"><option value="">Windows default</option></select></label>
-    <label>Speed <select id="rate"><option value="-3">Slow</option><option value="0" selected>Normal</option><option value="3">Fast</option></select></label>
-    <button id="hear">Hear voice</button></p>
-    <p><label>Watermark <input id="watermark" maxlength="40" placeholder="Your name or channel"></label></p>
-    <p><label><input type="checkbox" id="music" checked> Background music</label>
-    <label><input type="checkbox" id="captions" checked> Captions</label>
-    <label><input type="checkbox" id="progress"> Progress bar</label>
-    <label><input type="checkbox" id="srt"> Also save subtitles (.srt)</label>
-    <label><input type="checkbox" id="paste"> The box holds a script (JSON)</label></p>
-    <button id="make">Make video</button> <button id="script">Write script to edit</button> <button id="preview">Preview scenes</button> <button id="cancel" hidden>Cancel</button>
-    <p id="status" role="status"></p>
-    <div id="board"></div>
-  </section>
-  <details>
-    <summary>AI settings and model manager</summary>
-    <p><label>Provider <select id="provider"><option value="ollama">Ollama (offline, free)</option><option value="gemini">Gemini</option><option value="openai">OpenAI or compatible</option></select></label></p>
-    <p><label>Model <input id="model" list="models"></label><datalist id="models"></datalist> <button id="refresh">List models</button></p>
-    <p id="key-row"><label>API key <input id="key" type="password" autocomplete="off"></label></p>
-    <p id="base-row"><label>Server address <input id="base"></label></p>
-    <p id="ollama-row"><button id="pull">Download model</button> <button id="delete">Delete model</button></p>
-    <p><button id="save">Save settings</button></p>
-    <p id="ai-status" role="status"></p>
-  </details>
-  <canvas id="stage" width="1280" height="720"></canvas>
-  <footer>
-    <p><span id="version"></span> <button id="check">Check for updates</button></p>
-    <p id="update-status" role="status"></p>
-    <details><summary>What's new</summary><pre id="notes"></pre></details>
-  </footer>
-</main>
+<header>
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 6 58 32 10 58Z" fill="#35c8ff"/><path d="M10 20 34 32 10 44Z" fill="#0a5fd0"/></svg>
+  <div class="brand"><b>Hydrogen<br>Video Maker</b><small>AI Animated Video Generator</small></div>
+  <span class="grow"></span>
+  <select id="provider" class="pill" aria-label="AI provider"><option value="ollama">Ollama (Local)</option><option value="gemini">Gemini</option><option value="openai">OpenAI or compatible</option></select>
+  <button class="pill" data-page="settings">⚙ Settings</button>
+  <button class="pill primary" id="studio">Hydrogen Studio</button>
+</header>
+<div class="shell">
+  <nav>
+    <button data-page="home" class="on">⌂ <span>Home</span></button>
+    <button data-page="templates">▦ <span>Templates</span></button>
+    <button data-page="script-page">▤ <span>AI Script</span></button>
+    <button data-page="board-page">◈ <span>Storyboard</span></button>
+    <button data-page="assets">▣ <span>Assets</span></button>
+    <button data-page="export-page">⇧ <span>Export</span></button>
+    <button data-page="about">ⓘ <span>About</span></button>
+    <div class="card tag"><b>Hydrogen Studio</b><small>Create. Animate. Inspire.</small></div>
+  </nav>
+  <main id="layout" data-view="home">
+    <section id="create" class="card">
+      <h1>Create Your Animated Video</h1>
+      <p class="muted">Turn your ideas into animated videos</p>
+      <div class="tabs">
+        <button data-mode="text">Text to Video</button>
+        <button data-mode="image">Image to Video</button>
+        <button data-mode="prompt" class="on">Prompt to Video</button>
+      </div>
+      <textarea id="prompt" maxlength="1000" aria-label="Video idea or text"></textarea>
+      <p class="muted row"><span id="hint"></span><span class="grow"></span><span id="count"></span></p>
+      <p class="row"><label>Style: <select id="theme"><option value="scenery">Scenery</option><option value="midnight">Midnight</option><option value="paper">Paper</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option><option value="forest">Forest</option></select></label>
+      <label>Aspect Ratio: <select id="shape"><option value="1280x720">16:9</option><option value="720x1280">9:16</option><option value="1080x1080">1:1</option></select></label></p>
+      <button id="script" class="primary wide">✦ Generate Script</button>
+    </section>
+
+    <section id="player" class="card">
+      <canvas id="stage" width="1280" height="720" aria-label="Video preview"></canvas>
+      <div class="controls">
+        <button id="play" aria-label="Play or pause">▶</button>
+        <span id="time">00:00 / 00:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position">
+        <button id="mute" aria-label="Mute">🔊</button>
+        <button id="full" aria-label="Full screen">⛶</button>
+      </div>
+    </section>
+
+    <section id="storyboard" class="card">
+      <div class="row"><h2>Storyboard</h2><span class="grow"></span><button id="edit">✎ Edit</button><button id="remove">🗑 Remove</button></div>
+      <div id="board"></div>
+    </section>
+
+    <section id="export" class="card">
+      <h2>Export Settings</h2>
+      <p class="row"><label for="format">Format:</label><span class="grow"></span><select id="format"><option value="mp4">MP4</option><option value="webm">WebM</option></select></p>
+      <p class="row"><label for="quality">Quality:</label><span class="grow"></span><select id="quality"><option value="10000000">High</option><option value="6000000" selected>Medium</option><option value="3000000">Low</option></select></p>
+      <p><label><input type="checkbox" id="audio" checked> Include Audio</label></p>
+      <p><label><input type="checkbox" id="srt"> Save subtitles (.srt)</label></p>
+      <button id="make" class="primary wide">⤓ Export Video</button>
+      <button id="cancel" class="wide" hidden>Cancel</button>
+    </section>
+
+    <section class="card page" id="templates"><h2>Templates</h2><p class="muted">Pick a starting point, then press Generate Script.</p>
+      <div class="grid">
+        <button class="template" data-style="scenery" data-shape="1280x720" data-idea="A calm sunset over the ocean and why sunsets turn orange">Ocean story</button>
+        <button class="template" data-style="midnight" data-shape="1280x720" data-idea="Explain how rainbows form">Explainer</button>
+        <button class="template" data-style="forest" data-shape="1080x1080" data-idea="Five ways to save money">Top five list</button>
+        <button class="template" data-style="sunset" data-shape="720x1280" data-idea="The story of coffee">Short for phones</button>
+      </div>
+    </section>
+
+    <section class="card page" id="script-page"><h2>AI Script</h2><p class="muted">The script behind your storyboard. Edit it, or paste your own, then apply.</p>
+      <textarea id="json" rows="16" aria-label="Script (JSON)" spellcheck="false"></textarea>
+      <button id="apply" class="primary">Apply script</button>
+    </section>
+
+    <section class="card page" id="assets"><h2>Assets</h2><p class="muted">Add pictures to use as scene backgrounds. Image to Video makes one scene per picture. Pictures are kept until you close the app.</p>
+      <p><label>Add pictures <input type="file" id="files" accept="image/*" multiple></label></p>
+      <div id="pictures" class="grid"></div>
+    </section>
+
+    <section class="card page" id="settings"><h2>Settings</h2>
+      <h3>Video</h3>
+      <p class="row"><label>Length <select id="length"><option value="3">Short</option><option value="5" selected>Medium</option><option value="9">Long</option></select></label>
+      <label>Voice <select id="voice"><option value="">Windows default</option></select></label>
+      <label>Speed <select id="rate"><option value="-3">Slow</option><option value="0" selected>Normal</option><option value="3">Fast</option></select></label>
+      <button id="hear">Hear voice</button></p>
+      <p><label>Watermark <input id="watermark" maxlength="40" placeholder="Your name or channel"></label></p>
+      <p class="row"><label><input type="checkbox" id="music" checked> Background music</label><label><input type="checkbox" id="captions" checked> Captions</label><label><input type="checkbox" id="progress"> Progress bar</label></p>
+      <h3>AI and model manager</h3>
+      <p><label>Model <input id="model" list="models"></label><datalist id="models"></datalist> <button id="refresh">List models</button></p>
+      <p id="key-row"><label>API key <input id="key" type="password" autocomplete="off"></label></p>
+      <p id="base-row"><label>Server address <input id="base"></label></p>
+      <p id="ollama-row"><button id="pull">Download model</button> <button id="delete">Delete model</button></p>
+      <p><button id="save">Save settings</button></p>
+      <p id="ai-status" role="status"></p>
+    </section>
+
+    <section class="card page" id="about"><h2>About</h2>
+      <p>Hydrogen Video Maker by Mathisha Yumeth, Hydrogen Studio.</p>
+      <p class="row"><span id="version"></span><button id="check">Check for updates</button></p>
+      <p id="update-status" role="status"></p>
+      <h3>What's new</h3><pre id="notes"></pre>
+    </section>
+  </main>
+</div>
+<footer><span class="dot"></span><span id="status" role="status">Ready to create your animated video...</span><span class="grow"></span><span id="estimate"></span><span id="disk"></span></footer>
+<dialog id="editor">
+  <form method="dialog">
+    <h2>Edit scene</h2>
+    <label>Layout <select id="e-layout"></select></label>
+    <label>Heading <input id="e-heading" required maxlength="200"></label>
+    <label>List items, one per line <textarea id="e-items" rows="3"></textarea></label>
+    <label>Narration <textarea id="e-narration" rows="3" required></textarea></label>
+    <label>Background picture <select id="e-image"></select></label>
+    <p class="row"><span class="grow"></span><button value="cancel" formnovalidate>Cancel</button><button value="ok" class="primary">Save scene</button></p>
+  </form>
+</dialog>
 <script type="module" src="app.js"></script>
 <script type="module" src="update-ui.js"></script>
 <script type="module" src="models-ui.js"></script>

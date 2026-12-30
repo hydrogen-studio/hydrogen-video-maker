@@ -1,7 +1,9 @@
 import { fitText } from '../shared.mjs';
+import { scenery, picture } from './scenery.js';
 
 const font = (size) => `600 ${size}px 'Segoe UI', sans-serif`;
 const THEMES = {
+  scenery: { bg: '#1f5fc4', text: '#fff', caption: '#fff', accents: ['#ffe08a', '#ffffff', '#bfeaff'] },
   midnight: { bg: '#17202e', text: '#fff', caption: '#dbe2ee', accents: ['#ff6b76', '#3cc3e0', '#a296ff'] },
   paper: { bg: '#f7f8fa', text: '#17202e', caption: '#3a4660', accents: ['#c22f40', '#0f7c99', '#4a39c4'] },
   ocean: { bg: '#062a3d', text: '#eefaff', caption: '#c3e4f2', accents: ['#38d9c4', '#5ab0ff', '#ffd27a'] },
@@ -17,8 +19,9 @@ function block(ctx, text, x, y, w, h, size, color) {
   fit.lines.forEach((line, i) => ctx.fillText(line, x + w / 2, top + (i + 0.5) * fit.size * 1.25));
 }
 
-export function draw(ctx, scene, index, time, caption, themeName, { watermark = '', progress } = {}) {
-  const theme = THEMES[themeName] ?? THEMES.midnight;
+export function draw(ctx, scene, index, time, caption, themeName, { watermark = '', progress, image } = {}) {
+  const painted = image || themeName === 'scenery';
+  const theme = painted ? THEMES.scenery : THEMES[themeName] ?? THEMES.midnight;
   const { width: W, height: H } = ctx.canvas;
   const unit = Math.min(W, H) / 720, accent = theme.accents[index % 3];
   const ease = 1 - (1 - Math.min(1, time / 0.6)) ** 3;
@@ -27,11 +30,22 @@ export function draw(ctx, scene, index, time, caption, themeName, { watermark = 
   ctx.globalAlpha = 1;
   ctx.fillStyle = theme.bg;
   ctx.fillRect(0, 0, W, H);
-  ctx.globalAlpha = 0.2;
-  ctx.fillStyle = accent;
-  ctx.beginPath();
-  ctx.arc(W * 0.9, H * 0.12 + Math.sin(time) * 12 * unit, 150 * unit * ease, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.shadowBlur = 0;
+  if (painted) {
+    if (image) picture(ctx, image, time);
+    else scenery(ctx, index, time);
+    // Darken a little and add a shadow so the words stay readable.
+    ctx.fillStyle = '#00102a55';
+    ctx.fillRect(0, 0, W, H);
+    ctx.shadowColor = '#000c';
+    ctx.shadowBlur = 12 * unit;
+  } else {
+    ctx.globalAlpha = 0.2;
+    ctx.fillStyle = accent;
+    ctx.beginPath();
+    ctx.arc(W * 0.9, H * 0.12 + Math.sin(time) * 12 * unit, 150 * unit * ease, 0, Math.PI * 2);
+    ctx.fill();
+  }
   ctx.globalAlpha = ease;
   const x = W * 0.08, w = W * 0.84, slide = (1 - ease) * 40 * unit;
   const { layout, items, heading } = scene;
@@ -68,6 +82,7 @@ export function draw(ctx, scene, index, time, caption, themeName, { watermark = 
   }
   ctx.globalAlpha = 1;
   block(ctx, caption, x, H * 0.8, w, H * 0.17, 32 * unit, theme.caption);
+  ctx.shadowBlur = 0;
   if (watermark) {
     ctx.globalAlpha = 0.7;
     ctx.textAlign = 'left';

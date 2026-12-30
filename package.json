@@ -3,8 +3,22 @@
   "productName": "Hydrogen Video Maker",
   "version": "0.0.0",
   "description": "Type one prompt, get a narrated animated video.",
+  "author": "hydrogen-studio",
   "main": "src/main.js",
   "license": "MIT",
-  "scripts": { "start": "electron .", "test": "node --test", "smoke": "electron . --smoke" },
-  "devDependencies": { "electron": "45.8.3" }
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "smoke": "electron . --smoke",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "studio.hydrogen.videomaker",
+    "files": ["src/**", "LICENSE"],
+    "nsis": { "artifactName": "Hydrogen-Video-Maker-Setup.${ext}" }
+  }
 }

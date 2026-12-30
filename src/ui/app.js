@@ -108,7 +108,7 @@ function stop() {
   playing.music?.stop();
   playing.audio.close();
   playing = null;
-  $('play').textContent = '▶';
+  $('play').classList.remove('on');
 }
 
 // Plays the storyboard from "from". With a recorder it also captures it.
@@ -153,7 +153,7 @@ async function run(from, { record } = {}) {
       source.connect(out);
       source.start(begin + Math.max(start, from), Math.max(0, from - start));
     });
-    $('play').textContent = '⏸';
+    $('play').classList.add('on');
     let thumb;
     for (let at = from; at < total; at = audio.currentTime - begin) {
       check();
@@ -208,7 +208,7 @@ function setMode(next) {
   mode = next;
   for (const tab of document.querySelectorAll('[data-mode]')) tab.classList.toggle('on', tab.dataset.mode === mode);
   [$('hint').textContent, $('prompt').placeholder] = HINTS[mode];
-  $('script').textContent = mode === 'prompt' ? '✦ Generate Script' : '✦ Make Storyboard';
+  $('script').textContent = mode === 'prompt' ? 'Generate Script' : 'Make Storyboard';
   if (mode === 'image' && !assets.length) show('assets');
 }
 const count = () => { $('count').textContent = `${$('prompt').value.length} / 1000`; };
@@ -273,7 +273,7 @@ $('seek').addEventListener('input', () => {
 });
 $('mute').addEventListener('click', () => {
   muted = !muted;
-  $('mute').textContent = muted ? '🔇' : '🔊';
+  $('mute').classList.toggle('on', muted);
   if (playing?.out) playing.out.gain.value = muted ? 0 : 1;
 });
 $('full').addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : $('player').requestFullscreen()));

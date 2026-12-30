@@ -58,3 +58,7 @@ pre { white-space: pre-wrap; }
   #create .wide { position: sticky; bottom: 0; }
   #export { padding: 10px 14px; } #export p { margin: 3px 0; } #export select, #export .wide { padding: 5px 8px; }
 }
+.sprite { display: none; }
+.icon { width: 1.15em; height: 1.15em; vertical-align: -0.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+button .icon.on, button.on .icon.off { display: none; }
+button.on .icon.on { display: inline; }

@@ -7,23 +7,24 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg class="sprite" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol><symbol id="i-script" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 17l5-5 4 4 3-3 4 4"/></symbol><symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 14v7h14v-7"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 11v6M12 7v1"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4zM16 9a4 4 0 0 1 0 6"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4zM16 9l5 6M21 9l-5 6"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol></svg>
 <header>
   <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 6 58 32 10 58Z" fill="#35c8ff"/><path d="M10 20 34 32 10 44Z" fill="#0a5fd0"/></svg>
   <div class="brand"><b>Hydrogen<br>Video Maker</b><small>AI Animated Video Generator</small></div>
   <span class="grow"></span>
   <select id="provider" class="pill" aria-label="AI provider"><option value="ollama">Ollama (Local)</option><option value="gemini">Gemini</option><option value="openai">OpenAI or compatible</option></select>
-  <button class="pill" data-page="settings">⚙ Settings</button>
+  <button class="pill" data-page="settings"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg> Settings</button>
   <button class="pill primary" id="studio">Hydrogen Studio</button>
 </header>
 <div class="shell">
   <nav>
-    <button data-page="home" class="on">⌂ <span>Home</span></button>
-    <button data-page="templates">▦ <span>Templates</span></button>
-    <button data-page="script-page">▤ <span>AI Script</span></button>
-    <button data-page="board-page">◈ <span>Storyboard</span></button>
-    <button data-page="assets">▣ <span>Assets</span></button>
-    <button data-page="export-page">⇧ <span>Export</span></button>
-    <button data-page="about">ⓘ <span>About</span></button>
+    <button data-page="home" class="on"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg> <span>Home</span></button>
+    <button data-page="templates"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg> <span>Templates</span></button>
+    <button data-page="script-page"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg> <span>AI Script</span></button>
+    <button data-page="board-page"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> <span>Storyboard</span></button>
+    <button data-page="assets"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg> <span>Assets</span></button>
+    <button data-page="export-page"><svg class="icon" aria-hidden="true"><use href="#i-export"/></svg> <span>Export</span></button>
+    <button data-page="about"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> <span>About</span></button>
     <div class="card tag"><b>Hydrogen Studio</b><small>Create. Animate. Inspire.</small></div>
   </nav>
   <main id="layout" data-view="home">
@@ -39,22 +40,22 @@
       <p class="muted row"><span id="hint"></span><span class="grow"></span><span id="count"></span></p>
       <p class="row"><label>Style: <select id="theme"><option value="scenery">Scenery</option><option value="midnight">Midnight</option><option value="paper">Paper</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option><option value="forest">Forest</option></select></label>
       <label>Aspect Ratio: <select id="shape"><option value="1280x720">16:9</option><option value="720x1280">9:16</option><option value="1080x1080">1:1</option></select></label></p>
-      <button id="script" class="primary wide">✦ Generate Script</button>
+      <button id="script" class="primary wide">Generate Script</button>
     </section>
 
     <section id="player" class="card">
       <canvas id="stage" width="1280" height="720" aria-label="Video preview"></canvas>
       <div class="controls">
-        <button id="play" aria-label="Play or pause">▶</button>
+        <button id="play" aria-label="Play or pause"><svg class="icon off" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon on" aria-hidden="true"><use href="#i-pause"/></svg></button>
         <span id="time">00:00 / 00:00</span>
         <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position">
-        <button id="mute" aria-label="Mute">🔊</button>
-        <button id="full" aria-label="Full screen">⛶</button>
+        <button id="mute" aria-label="Mute"><svg class="icon off" aria-hidden="true"><use href="#i-sound"/></svg><svg class="icon on" aria-hidden="true"><use href="#i-mute"/></svg></button>
+        <button id="full" aria-label="Full screen"><svg class="icon" aria-hidden="true"><use href="#i-full"/></svg></button>
       </div>
     </section>
 
     <section id="storyboard" class="card">
-      <div class="row"><h2>Storyboard</h2><span class="grow"></span><button id="edit">✎ Edit</button><button id="remove">🗑 Remove</button></div>
+      <div class="row"><h2>Storyboard</h2><span class="grow"></span><button id="edit"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg> Edit</button><button id="remove"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Remove</button></div>
       <div id="board"></div>
     </section>
 
@@ -64,7 +65,7 @@
       <p class="row"><label for="quality">Quality:</label><span class="grow"></span><select id="quality"><option value="10000000">High</option><option value="6000000" selected>Medium</option><option value="3000000">Low</option></select></p>
       <p><label><input type="checkbox" id="audio" checked> Include Audio</label></p>
       <p><label><input type="checkbox" id="srt"> Save subtitles (.srt)</label></p>
-      <button id="make" class="primary wide">⤓ Export Video</button>
+      <button id="make" class="primary wide"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Export Video</button>
       <button id="cancel" class="wide" hidden>Cancel</button>
     </section>
 

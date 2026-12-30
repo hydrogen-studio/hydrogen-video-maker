@@ -1,7 +1,7 @@
 name: Build
 on: [push, workflow_dispatch]
 permissions:
-  contents: read
+  contents: write
 jobs:
   test:
     runs-on: windows-latest
@@ -19,3 +19,6 @@ jobs:
           name: installer
           path: dist/*.exe
           if-no-files-found: error
+      - run: node scripts/release.js
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

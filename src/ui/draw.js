@@ -4,6 +4,8 @@ const font = (size) => `600 ${size}px 'Segoe UI', sans-serif`;
 const THEMES = {
   midnight: { bg: '#17202e', text: '#fff', caption: '#dbe2ee', accents: ['#ff6b76', '#3cc3e0', '#a296ff'] },
   paper: { bg: '#f7f8fa', text: '#17202e', caption: '#3a4660', accents: ['#c22f40', '#0f7c99', '#4a39c4'] },
+  ocean: { bg: '#062a3d', text: '#eefaff', caption: '#c3e4f2', accents: ['#38d9c4', '#5ab0ff', '#ffd27a'] },
+  forest: { bg: '#10251b', text: '#f1f8ee', caption: '#cfe3c8', accents: ['#8ddb6c', '#e8c35a', '#6fd3b0'] },
   sunset: { bg: '#2b1233', text: '#fff4e8', caption: '#f2d9e6', accents: ['#ff9e4f', '#ff5f8f', '#ffd166'] }
 };
 
@@ -15,7 +17,7 @@ function block(ctx, text, x, y, w, h, size, color) {
   fit.lines.forEach((line, i) => ctx.fillText(line, x + w / 2, top + (i + 0.5) * fit.size * 1.25));
 }
 
-export function draw(ctx, scene, index, time, caption, themeName) {
+export function draw(ctx, scene, index, time, caption, themeName, { watermark = '', progress } = {}) {
   const theme = THEMES[themeName] ?? THEMES.midnight;
   const { width: W, height: H } = ctx.canvas;
   const unit = Math.min(W, H) / 720, accent = theme.accents[index % 3];
@@ -66,4 +68,17 @@ export function draw(ctx, scene, index, time, caption, themeName) {
   }
   ctx.globalAlpha = 1;
   block(ctx, caption, x, H * 0.8, w, H * 0.17, 32 * unit, theme.caption);
+  if (watermark) {
+    ctx.globalAlpha = 0.7;
+    ctx.textAlign = 'left';
+    ctx.font = font(22 * unit);
+    ctx.fillStyle = theme.text;
+    ctx.fillText(watermark, 24 * unit, 32 * unit, W * 0.6);
+    ctx.textAlign = 'center';
+    ctx.globalAlpha = 1;
+  }
+  if (progress !== undefined) {
+    ctx.fillStyle = accent;
+    ctx.fillRect(0, H - 8 * unit, W * Math.min(1, progress), 8 * unit);
+  }
 }

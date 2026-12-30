@@ -6,7 +6,7 @@ const call = (name) => async (...args) => {
   return value;
 };
 contextBridge.exposeInMainWorld('hvm', {
-  write: call('ai-write'), speak: call('speak'), save: call('save'),
+  write: call('ai-write'), speak: call('speak'), voices: call('voices'), save: call('save'),
   getSettings: call('settings-get'), saveSettings: call('settings-save'),
   listModels: call('models-list'), pullModel: call('models-pull'), deleteModel: call('models-delete'),
   updateInfo: () => ipcRenderer.invoke('update-info'),

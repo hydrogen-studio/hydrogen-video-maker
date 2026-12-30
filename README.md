@@ -1,6 +1,6 @@
 # Hydrogen Video Maker
 
-Type one prompt and get a narrated animated video. For Windows 10/11. In development, not released yet.
+Type one prompt and get a narrated animated video. For Windows 10/11. [Download the latest version](https://github.com/hydrogen-studio/hydrogen-video-maker/releases/latest/download/Hydrogen-Video-Maker-Setup.exe).
 
 ## Run it
 

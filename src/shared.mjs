@@ -39,3 +39,13 @@ export function captions(narration, seconds) {
   let at = 0;
   return chunks.map((text) => ({ text, start: at, end: (at += (seconds * text.length) / total) }));
 }
+
+// SubRip subtitles from captions timed against the whole video, in seconds.
+export function toSrt(cues) {
+  const stamp = (seconds) => {
+    const ms = Math.round(seconds * 1000);
+    const two = (n) => String(Math.floor(n)).padStart(2, '0');
+    return `${two(ms / 3600000)}:${two((ms / 60000) % 60)}:${two((ms / 1000) % 60)},${String(ms % 1000).padStart(3, '0')}`;
+  };
+  return cues.map((c, i) => `${i + 1}\n${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}\n`).join('\n');
+}

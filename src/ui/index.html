@@ -14,11 +14,19 @@
     <p><button class="chip">Explain how rainbows form</button> <button class="chip">Five ways to save money</button> <button class="chip">The story of coffee</button></p>
     <p><label>Shape <select id="shape"><option value="1280x720">16:9</option><option value="720x1280">9:16</option><option value="1080x1080">1:1</option></select></label>
     <label>Length <select id="length"><option value="3">Short</option><option value="5" selected>Medium</option><option value="9">Long</option></select></label>
-    <label>Colors <select id="theme"><option value="midnight">Midnight</option><option value="paper">Paper</option><option value="sunset">Sunset</option></select></label></p>
+    <label>Colors <select id="theme"><option value="midnight">Midnight</option><option value="paper">Paper</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option><option value="forest">Forest</option></select></label></p>
+    <p><label>Voice <select id="voice"><option value="">Windows default</option></select></label>
+    <label>Speed <select id="rate"><option value="-3">Slow</option><option value="0" selected>Normal</option><option value="3">Fast</option></select></label>
+    <button id="hear">Hear voice</button></p>
+    <p><label>Watermark <input id="watermark" maxlength="40" placeholder="Your name or channel"></label></p>
     <p><label><input type="checkbox" id="music" checked> Background music</label>
+    <label><input type="checkbox" id="captions" checked> Captions</label>
+    <label><input type="checkbox" id="progress"> Progress bar</label>
+    <label><input type="checkbox" id="srt"> Also save subtitles (.srt)</label>
     <label><input type="checkbox" id="paste"> The box holds a script (JSON)</label></p>
-    <button id="make">Make video</button> <button id="cancel" hidden>Cancel</button>
+    <button id="make">Make video</button> <button id="script">Write script to edit</button> <button id="preview">Preview scenes</button> <button id="cancel" hidden>Cancel</button>
     <p id="status" role="status"></p>
+    <div id="board"></div>
   </section>
   <details>
     <summary>AI settings and model manager</summary>

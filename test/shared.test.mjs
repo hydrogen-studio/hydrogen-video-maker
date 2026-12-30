@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseScript, fitText, captions } from '../src/shared.mjs';
+import { parseScript, fitText, captions, toSrt } from '../src/shared.mjs';
 
 const measure = (t, size) => t.length * size * 0.5;
 
@@ -22,4 +22,8 @@ test('long text stays inside its box', () => {
 });
 test('captions cover the narration time', () => {
   assert.ok(Math.abs(captions('one two three four five six seven eight', 4).at(-1).end - 4) < 1e-9);
+});
+test('writes SubRip subtitles', () => {
+  const srt = toSrt([{ text: 'Hi', start: 0, end: 1.5 }, { text: 'Bye', start: 3599.9996, end: 3661.25 }]);
+  assert.equal(srt, '1\n00:00:00,000 --> 00:00:01,500\nHi\n\n2\n01:00:00,000 --> 01:01:01,250\nBye\n');
 });

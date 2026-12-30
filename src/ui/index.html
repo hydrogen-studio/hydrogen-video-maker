@@ -13,8 +13,11 @@
     <textarea id="prompt" rows="4" aria-label="Video idea" placeholder="Explain how rainbows form"></textarea>
     <p><button class="chip">Explain how rainbows form</button> <button class="chip">Five ways to save money</button> <button class="chip">The story of coffee</button></p>
     <p><label>Shape <select id="shape"><option value="1280x720">16:9</option><option value="720x1280">9:16</option><option value="1080x1080">1:1</option></select></label>
+    <label>Length <select id="length"><option value="3">Short</option><option value="5" selected>Medium</option><option value="9">Long</option></select></label>
+    <label>Colors <select id="theme"><option value="midnight">Midnight</option><option value="paper">Paper</option><option value="sunset">Sunset</option></select></label></p>
+    <p><label><input type="checkbox" id="music" checked> Background music</label>
     <label><input type="checkbox" id="paste"> The box holds a script (JSON)</label></p>
-    <button id="make">Make video</button>
+    <button id="make">Make video</button> <button id="cancel" hidden>Cancel</button>
     <p id="status" role="status"></p>
   </section>
   <details>

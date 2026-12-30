@@ -1,4 +1,4 @@
-export const LAYOUTS = ['title', 'bullets', 'number', 'quote'];
+export const LAYOUTS = ['title', 'bullets', 'number', 'quote', 'timeline', 'comparison'];
 
 export function parseScript(text) {
   const start = text.indexOf('{'), end = text.lastIndexOf('}');
